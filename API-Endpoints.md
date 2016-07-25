@@ -37,14 +37,14 @@ Result format:
             "black_rating": 2159,
             "game_link": "http://en.lichess.org/FVDwoKeI",
             "result": "0-1",
-            "datetime": "2016-07-21T22:00:00Z",
+            "datetime": "2016-07-21T22:00:00Z"
     }
 
 Error format:
 
     {
         "pairing": null,
-        "error": "not_found",
+        "error": "not_found"
     }
 
 Possible errors: `no_data`, `not_found`, `ambiguous`
@@ -76,7 +76,7 @@ Error format:
 
     {
         "updated": 0,
-        "error": "not_found",
+        "error": "not_found"
     }
 
 Possible errors: `no_data`, `not_found`, `ambiguous`
