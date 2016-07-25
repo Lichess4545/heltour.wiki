@@ -12,13 +12,13 @@ where `abc123` is the secret token of an API key in the database.
 
 **GET**
 
-**/api/find_pairing/player/{username}/**
+**/api/find_pairing/?player={username}**
 
-**/api/find_pairing/white/{username}/black/{username}/**
+**/api/find_pairing/?white={username}&black={username}**
 
-**/api/find_pairing/season/{season_id}/player/{username}/**
+**/api/find_pairing/?season={season_id}&player={username}**
 
-**/api/find_pairing/season/{season_id}/white/{username}/black/{username}/**
+**/api/find_pairing/?season={season_id}&white={username}&black={username}**
 
 Finds the pairing for the latest round corresponding to the given player(s) and season (the current season if not specified). If a pairing is not found with the specified colors it will look for a pairing with opposite colors.
 
@@ -53,18 +53,19 @@ Possible errors: `no_data`, `not_found`, `ambiguous`
 
 **POST**
 
-**/api/update_pairing/season/{season_id}/white/{username}/black/{username}/**
+**/api/update_pairing/**
 
 Updates the pairing for the latest round corresponding to the given player(s) and season.
 
-Request body format:
+Form data parameters:
 
-    {
-        "game_link": "http://en.lichess.org/FVDwoKeI",
-        "result": 0-1
-    }
+    season={season_id}
+    white={username}
+    black={username}
+    game_link={url}
+    result={result_str}
 
-All fields are optional. Unrecognized fields are ignored.
+All parameters are optional. Unrecognized parameters are ignored.
 
 Result format:
 
