@@ -1,0 +1,50 @@
+# Authentication
+
+All API methods expect a HTTP header in the form:
+
+    Authorization: Token abc123
+
+where `abc123` is the secret token of an API key in the database.
+
+# Endpoints
+
+## Find Pairing
+
+**GET**
+
+**/api/find_pairing/player/{username}/**
+
+**/api/find_pairing/white/{username}/black/{username}/**
+
+**/api/find_pairing/season/{season_id}/player/{username}/**
+
+**/api/find_pairing/season/{season_id}/white/{username}/black/{username}/**
+
+Finds the pairing for the latest round corresponding to the given player(s) and season (the current season if not specified).
+
+Result format:
+
+    {
+        "pairing": {
+            "season_id": 4,
+            "white_team": "The Little Forkers",
+            "white_team_number": 10
+            "black_team": "Knife f5",
+            "black_team_number": 5,
+            "white": "brianmcdonald",
+            "white_rating": 2076,
+            "black": "cyanfish",
+            "black_rating": 2159,
+            "game_link": "http://en.lichess.org/FVDwoKeI",
+            "result": "0-1",
+            "datetime": "2016-07-21T22:00:00Z",
+    }
+
+Error format:
+
+    {
+        "pairing": null,
+        "error": "not_found",
+    }
+
+Possible errors: `no_data`, `not_found`, `ambiguous`
