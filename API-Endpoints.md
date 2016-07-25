@@ -20,7 +20,7 @@ where `abc123` is the secret token of an API key in the database.
 
 **/api/find_pairing/season/{season_id}/white/{username}/black/{username}/**
 
-Finds the pairing for the latest round corresponding to the given player(s) and season (the current season if not specified).
+Finds the pairing for the latest round corresponding to the given player(s) and season (the current season if not specified). If the pairing is not found with the specified colors it will look for a pairing with opposite colors.
 
 Result format:
 
@@ -44,6 +44,38 @@ Error format:
 
     {
         "pairing": null,
+        "error": "not_found",
+    }
+
+Possible errors: `no_data`, `not_found`, `ambiguous`
+
+## Update Pairing
+
+**POST**
+
+**/api/update_pairing/season/{season_id}/white/{username}/black/{username}/**
+
+Updates the pairing for the latest round corresponding to the given player(s) and season.
+
+Request body format:
+
+    {
+        "game_link": "http://en.lichess.org/FVDwoKeI",
+        "result": 0-1
+    }
+
+All fields are optional.
+
+Result format:
+
+    {
+        "updated": 1
+    }
+
+Error format:
+
+    {
+        "updated": 0,
         "error": "not_found",
     }
 
