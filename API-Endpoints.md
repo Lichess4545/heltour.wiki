@@ -1,6 +1,6 @@
 # Authentication
 
-All API methods expect a HTTP header in the form:
+All API endpoints expect a HTTP header in the form:
 
     Authorization: Token abc123
 
