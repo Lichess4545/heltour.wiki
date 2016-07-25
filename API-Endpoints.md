@@ -59,9 +59,12 @@ Updates the pairing for the latest round corresponding to the given player(s) an
 
 Form data parameters:
 
+    # Query parameters
     season={season_id}
     white={username}
     black={username}
+
+    # Update parameters
     game_link={url}
     result={result_str}
 
