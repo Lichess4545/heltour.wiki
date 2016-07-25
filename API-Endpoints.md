@@ -20,7 +20,7 @@ where `abc123` is the secret token of an API key in the database.
 
 **/api/find_pairing/season/{season_id}/white/{username}/black/{username}/**
 
-Finds the pairing for the latest round corresponding to the given player(s) and season (the current season if not specified). If the pairing is not found with the specified colors it will look for a pairing with opposite colors.
+Finds the pairing for the latest round corresponding to the given player(s) and season (the current season if not specified). If a pairing is not found with the specified colors it will look for a pairing with opposite colors.
 
 Result format:
 
