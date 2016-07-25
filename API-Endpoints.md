@@ -64,7 +64,7 @@ Request body format:
         "result": 0-1
     }
 
-All fields are optional.
+All fields are optional. Unrecognized fields are ignored.
 
 Result format:
 
