@@ -84,3 +84,41 @@ Error format:
     }
 
 Possible errors: `no_data`, `not_found`, `ambiguous`
+
+## Get Roster
+
+**GET**
+
+**/api/get_roster/?league={league_tag}**
+
+**/api/get_roster/?season={season_id}**
+
+Gets the rosters for the specified season or the current season of the specified league.
+
+Result format:
+
+    {
+        "season_id": 4,
+        "players": [{
+            "username": "cyanfish",
+            "rating": 2159
+        }, ...],
+        "teams": [{
+            "name": "Knights who say 'Nf3'",
+            "number": 1,
+            "players": [{
+                 "username": "Atrophied",
+                 "is_captain": false,
+                 "board_number": 1
+            }, ...]
+        }, ...]
+
+Error format:
+
+    {
+        "players": null,
+        "teams": null,
+        "error": "no_data"
+    }
+
+Possible errors: `no_data`
