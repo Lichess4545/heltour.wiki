@@ -116,6 +116,7 @@ Result format:
 Error format:
 
     {
+        "season_id": null,
         "players": null,
         "teams": null,
         "error": "no_data"
