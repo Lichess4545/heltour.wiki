@@ -123,3 +123,36 @@ Error format:
     }
 
 Possible errors: `no_data`
+
+## Assign Alternate
+
+**POST**
+
+**/api/assign_alternate/**
+
+Assigns an alternate for the given round. Only designated alternates for the given board (or team members playing up) are allowed as alternates.
+
+Form data parameters:
+
+    season={season_id}
+    round={round_num}
+    team={team_num}
+    board={board_num}
+    player={player_name}
+
+All parameters except `season` are mandatory.
+
+Result format:
+
+    {
+        "updated": 1
+    }
+
+Error format:
+
+    {
+        "updated": 0,
+        "error": "not_an_alternate"
+    }
+
+Possible errors: `no_data`, `player_not_found`, `round_over`, `not_an_alternate`
