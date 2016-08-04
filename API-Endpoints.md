@@ -93,7 +93,7 @@ Possible errors: `no_data`, `not_found`, `ambiguous`
 
 **/api/get_roster/?season={season_id}**
 
-Gets the rosters for the specified season or the current season of the specified league.
+Gets the rosters for the specified season or the current season of the specified league. Alternates are sorted by their priority (highest first).
 
 Result format:
 
@@ -111,6 +111,10 @@ Result format:
                  "is_captain": false,
                  "board_number": 1
             }, ...]
+        }, ...]
+        "alternates": [{
+            "board_number": 1,
+            "usernames": ["Kobol", ...]
         }, ...]
 
 Error format:
