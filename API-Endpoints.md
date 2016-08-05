@@ -160,3 +160,35 @@ Error format:
     }
 
 Possible errors: `no_data`, `player_not_found`, `round_over`, `not_an_alternate`
+
+## Set Availability
+
+**POST**
+
+**/api/set_availability/**
+
+Sets availability for the given player and round.
+
+Form data parameters:
+
+    season={season_id}
+    round={round_num}
+    player={player_name}
+    available={true|false}
+
+All parameters except `season` are mandatory.
+
+Result format:
+
+    {
+        "updated": 1
+    }
+
+Error format:
+
+    {
+        "updated": 0,
+        "error": "round_over"
+    }
+
+Possible errors: `no_data`, `player_not_found`, `round_over`
