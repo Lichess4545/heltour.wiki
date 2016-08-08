@@ -192,3 +192,28 @@ Error format:
     }
 
 Possible errors: `no_data`, `player_not_found`, `round_over`
+
+## League Document
+
+**GET**
+
+**/api/league_document/?league={league_tag}&type={document_type}&strip_html={true|false}**
+
+Gets the league document of the given type.
+
+Result format:
+
+    {
+        "name": "{document_name}",
+        "content": "{document_content}"
+    }
+
+Error format:
+
+    {
+        "name": null,
+        "content": null,
+        "error": "not_found"
+    }
+
+Possible errors: `not_found`
