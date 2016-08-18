@@ -16,17 +16,21 @@ where `abc123` is the secret token of an API key in the database.
 
 **/api/find_pairing/?white={username}&black={username}**
 
-**/api/find_pairing/?season={season_id}&player={username}**
+**/api/find_pairing/?league={league_tag}&player={username}**
 
-**/api/find_pairing/?season={season_id}&white={username}&black={username}**
+**/api/find_pairing/?league={league_tag}&season={season_tag}&player={username}**
 
-Finds the pairing for the latest round corresponding to the given player(s) and season (the current season if not specified). If a pairing is not found with the specified colors it will look for a pairing with opposite colors.
+**/api/find_pairing/?league={league_tag}&season={season_tag}&white={username}&black={username}**
+
+Finds the active pairing(s) for the given player(s) in the specified league/season. If a pairing is not found with the specified colors it will look for a pairing with opposite colors.
 
 Result format:
 
     {
-        "pairing": {
-            "season_id": 4,
+        "pairings": [{
+            "league": "team4545",
+            "season": "4",
+            "round": 5,
             "white_team": "The Little Forkers",
             "white_team_number": 10
             "black_team": "Knife f5",
@@ -38,16 +42,28 @@ Result format:
             "game_link": "http://en.lichess.org/FVDwoKeI",
             "result": "0-1",
             "datetime": "2016-07-21T22:00:00Z"
+        }, {
+            "league": "lonewolf",
+            "season": "4",
+            "round": 5,
+            "white": "brianmcdonald",
+            "white_rating": 2076,
+            "black": "cyanfish",
+            "black_rating": 2159,
+            "game_link": "http://en.lichess.org/FVDwoKeI",
+            "result": "0-1",
+            "datetime": "2016-07-21T22:00:00Z"
+        }]
     }
 
 Error format:
 
     {
-        "pairing": null,
-        "error": "not_found"
+        "pairings": null,
+        "error": "no_data"
     }
 
-Possible errors: `no_data`, `not_found`, `ambiguous`
+Possible errors: `no_data`
 
 ## Update Pairing
 
@@ -55,12 +71,13 @@ Possible errors: `no_data`, `not_found`, `ambiguous`
 
 **/api/update_pairing/**
 
-Updates the pairing for the latest round corresponding to the given player(s) and season.
+Updates the active pairing(s) corresponding to the given player(s) and league/season.
 
 Form data parameters:
 
     # Query parameters
-    season={season_id}
+    league={league_tag}
+    season={season_tag}
     white={username}
     black={username}
 
@@ -91,14 +108,15 @@ Possible errors: `no_data`, `not_found`, `ambiguous`
 
 **/api/get_roster/?league={league_tag}**
 
-**/api/get_roster/?season={season_id}**
+**/api/get_roster/?league={league_tag}&season={season_tag}**
 
 Gets the rosters for the specified season or the current season of the specified league. Alternates are sorted by their priority (highest first).
 
 Result format:
 
     {
-        "season_id": 4,
+        "league": "team4545",
+        "season": "4",
         "players": [{
             "username": "cyanfish",
             "rating": 2159
@@ -138,13 +156,14 @@ Assigns an alternate for the given round. Only designated alternates for the giv
 
 Form data parameters:
 
-    season={season_id}
+    league={league_tag}
+    season={season_tag}
     round={round_num}
     team={team_num}
     board={board_num}
     player={player_name}
 
-All parameters except `season` are mandatory.
+All parameters except `league`/`season` are mandatory.
 
 Result format:
 
@@ -171,12 +190,13 @@ Sets availability for the given player and round.
 
 Form data parameters:
 
-    season={season_id}
+    league={league_tag}
+    season={season_tag}
     round={round_num}
     player={player_name}
     available={true|false}
 
-All parameters except `season` are mandatory.
+All parameters except `league`/`season` are mandatory.
 
 Result format:
 
