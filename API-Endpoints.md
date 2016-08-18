@@ -84,6 +84,7 @@ Form data parameters:
     # Update parameters
     game_link={url}
     result={result_str}
+    datetime={datetime_str}
 
 All parameters are optional. Unrecognized parameters are ignored.
 
