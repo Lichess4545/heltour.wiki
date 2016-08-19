@@ -60,10 +60,10 @@ Error format:
 
     {
         "pairings": null,
-        "error": "no_data"
+        "error": "no_matching_rounds"
     }
 
-Possible errors: `no_data`
+Possible errors: `no_matching_rounds`
 
 ## Update Pairing
 
@@ -101,7 +101,7 @@ Error format:
         "error": "not_found"
     }
 
-Possible errors: `no_data`, `not_found`, `ambiguous`
+Possible errors: `no_matching_rounds`, `not_found`, `ambiguous`
 
 ## Get Roster
 
@@ -142,10 +142,10 @@ Error format:
         "season_id": null,
         "players": null,
         "teams": null,
-        "error": "no_data"
+        "error": "no_matching_rounds"
     }
 
-Possible errors: `no_data`
+Possible errors: `no_matching_rounds`
 
 ## Assign Alternate
 
@@ -179,7 +179,7 @@ Error format:
         "error": "not_an_alternate"
     }
 
-Possible errors: `no_data`, `player_not_found`, `round_over`, `not_an_alternate`
+Possible errors: `no_matching_rounds`, `player_not_found`, `round_over`, `not_an_alternate`
 
 ## Set Availability
 
@@ -212,7 +212,7 @@ Error format:
         "error": "round_over"
     }
 
-Possible errors: `no_data`, `player_not_found`, `round_over`
+Possible errors: `no_matching_rounds`, `player_not_found`, `round_over`
 
 ## League Document
 
