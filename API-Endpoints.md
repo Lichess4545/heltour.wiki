@@ -22,7 +22,9 @@ where `abc123` is the secret token of an API key in the database.
 
 **/api/find_pairing/?league={league_tag}&season={season_tag}&white={username}&black={username}**
 
-Finds the active pairing(s) for the given player(s) in the specified league/season. If a pairing is not found with the specified colors it will look for a pairing with opposite colors.
+**/api/find_pairing/?league={league_tag}&season={season_tag}&scheduled=false**
+
+Finds the active pairing(s) matching the given parameters. If a pairing is not found with the specified colors it will look for a pairing with opposite colors.
 
 Result format:
 
