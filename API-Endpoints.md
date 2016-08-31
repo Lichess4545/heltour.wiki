@@ -255,12 +255,14 @@ Result format:
 
     {
         "url": "https://www.lichess4545.com/team4545/vote/HJBSwEJQ7k8Ir/"
+        "expires": "2016-07-21T22:05:52Z"
     }
 
 Error format:
 
     {
         "url": null,
+        "expires": null,
         "error": "invalid_page"
     }
 
