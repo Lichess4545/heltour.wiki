@@ -240,3 +240,28 @@ Error format:
     }
 
 Possible errors: `not_found`
+
+## Get Private Url
+
+**GET**
+
+**/api/get_private_url/?type=season-game-vote&league={league_tag}&user={username}**
+
+**/api/get_private_url/?type=season-game-vote&league={league_tag}&season={season_tag}&user={username}**
+
+Gets a private url 
+
+Result format:
+
+    {
+        "url": "https://www.lichess4545.com/team4545/vote/HJBSwEJQ7k8Ir/"
+    }
+
+Error format:
+
+    {
+        "url": null,
+        "error": "unknown_type"
+    }
+
+Possible errors: `unknown_type`
