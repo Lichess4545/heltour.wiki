@@ -245,11 +245,11 @@ Possible errors: `not_found`
 
 **GET**
 
-**/api/get_private_url/?type=season-game-vote&league={league_tag}&user={username}**
+**/api/get_private_url/?league={league_tag}&page=vote&user={username}**
 
-**/api/get_private_url/?type=season-game-vote&league={league_tag}&season={season_tag}&user={username}**
+**/api/get_private_url/?league={league_tag}&season={season_tag}&page=vote&user={username}**
 
-Gets a private url 
+Gets a private url for the given user and page. The caller asserts that the returned url will be provided only to the specified user.
 
 Result format:
 
@@ -261,7 +261,7 @@ Error format:
 
     {
         "url": null,
-        "error": "unknown_type"
+        "error": "invalid_page"
     }
 
-Possible errors: `unknown_type`
+Possible errors: `invalid_page`
