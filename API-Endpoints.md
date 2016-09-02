@@ -254,7 +254,7 @@ Gets a private url for the given user and page. The caller asserts that the retu
 Result format:
 
     {
-        "url": "https://www.lichess4545.com/team4545/vote/HJBSwEJQ7k8Ir/"
+        "url": "https://www.lichess4545.com/team4545/nominate/HJBSwEJQ7k8Ir/"
         "expires": "2016-07-21T22:05:52Z"
     }
 
