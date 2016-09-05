@@ -2,7 +2,7 @@ The Lichess API Worker is a local service running on the server to allow both Ch
 
 ## Endpoint
 
-`http://localhost:8001/lichessapi/{path}?priority={n}&max_retries={n}&{args}`
+`http://localhost:8880/lichessapi/{path}?priority={n}&max_retries={n}&{args}`
 
 Adds an API call for the URL `https://en.lichess.org/{path}?{args}` to the execution queue. Higher priority calls are executed first. In case of failures (e.g. rate-limits) the retry count will be used.
 
