@@ -157,6 +157,10 @@ Possible errors: `no_matching_rounds`
 
 Assigns an alternate for the given round. Only designated alternates for the given board (or team members playing up) are allowed as alternates.
 
+Original players can be replaced using the same endpoint. To reassign, apply the original player in the {player} argument of the endpoint.
+
+After assignment, future calls to **get_roster** endpoint will continue to return the original player.
+
 Form data parameters:
 
     league={league_tag}
