@@ -220,6 +220,20 @@ Error format:
 
 Possible errors: `no_matching_rounds`, `player_not_found`, `round_over`
 
+## Get League Moderators
+
+**GET**
+
+**/api/get_league_moderators/?league={league_tag}**
+
+Gets a list of moderators for the specified league.
+
+Result format:
+
+    {
+        "moderators": ["cyanfish", "endrawes0", "jptriton", "lakinwecker"]
+    }
+
 ## League Document
 
 **GET**
