@@ -285,3 +285,26 @@ Error format:
     }
 
 Possible errors: `invalid_page`
+
+## Player Joined Slack
+
+**POST**
+
+**/api/player_joined_slack/?name={name}**
+
+Tells the website that the player with a given name joined slack. _{name}_ is a required field.
+
+Result format:
+
+    {
+        "updated": 1
+    }
+
+Error format:
+
+    {
+        "updated": 0, 
+        "error": "not_found"
+    }
+
+Possible errors: `not_found`
