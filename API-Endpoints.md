@@ -263,11 +263,16 @@ Possible errors: `not_found`
 
 **GET**
 
-**/api/get_private_url/?league={league_tag}&page=nominate&user={username}**
+**/api/get_private_url/?league={league_tag}&page={page}&user={username}**
 
-**/api/get_private_url/?league={league_tag}&season={season_tag}&page=nominate&user={username}**
+**/api/get_private_url/?league={league_tag}&season={season_tag}&page={page}&user={username}**
 
 Gets a private url for the given user and page. The caller asserts that the returned url will be provided only to the specified user.
+
+Possible values for `page`:
+
+    nominate
+    notifications
 
 Result format:
 
