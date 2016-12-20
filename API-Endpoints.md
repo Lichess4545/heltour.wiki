@@ -313,3 +313,36 @@ Error format:
     }
 
 Possible errors: `not_found`
+
+## Game Warning
+
+**POST**
+
+**/api/game_warning/**
+
+Sends a warning to the players in the given pairing that their game has an issue.
+
+Form data parameters:
+
+    league={league_tag}
+    season={season_tag}
+    white={username}
+    black={username}
+    reason={reason_text}
+
+League and season parameters are optional.
+
+Result format:
+
+    {
+        "updated": 1
+    }
+
+Error format:
+
+    {
+        "updated": 0,
+        "error": "not_found"
+    }
+
+Possible errors: `no_matching_rounds`, `not_found`, `ambiguous`
