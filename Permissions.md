@@ -8,5 +8,5 @@ League moderators have full access to all objects related to their league. They 
 Groups can be used to add additional permissions for specific users. The following groups are currently available:
 - League Admin: Can add/delete leagues, and edit league visibility.
 - User Admin: Can manage users and permissions. Can also manage league moderators for all leagues.
-- Slack Admin: Can invite users to slack.
+- Slack Admin: Can invite players to slack.
 - Document Editor: Can edit any document on the site.
