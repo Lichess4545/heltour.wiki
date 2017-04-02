@@ -127,6 +127,7 @@ Result format:
         "teams": [{
             "name": "Knights who say 'Nf3'",
             "number": 1,
+            "slack_channel": "G4MFRBZ1D",
             "players": [{
                  "username": "Atrophied",
                  "is_captain": false,
