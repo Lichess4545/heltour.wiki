@@ -7,7 +7,7 @@
 **/api/get_season_games/?league={league_tag}&season={season_tag}**
 
 e.g.
-**/api/get_season_games/?league=team4545&season=9**
+[https://www.lichess4545.com/api/get_season_games/?league=team4545&season=9**]
 
 Finds the games matching the given parameters.
 
