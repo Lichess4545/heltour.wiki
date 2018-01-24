@@ -1,5 +1,3 @@
-# Public Endpoints
-
 ## Get Season Games
 
 **GET**
